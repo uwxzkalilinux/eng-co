@@ -1,0 +1,349 @@
+// ============================================================
+// schema.prisma — Construction PM App
+// Bilingual (AR/EN) | Multi-project | RBAC
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────
+
+enum Role {
+  SUPER_ADMIN
+  PROJECT_MANAGER
+  ENGINEER
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  OVERDUE
+  CANCELLED
+}
+
+enum TaskTimeStatus {
+  ON_TIME
+  OVERDUE
+  COMPLETED_LATE
+}
+
+enum FieldType {
+  TEXT
+  NUMBER
+  DATE
+  CHECKBOX
+  SELECT
+  TEXTAREA
+  FILE
+}
+
+enum NotificationType {
+  TASK_ASSIGNED
+  TASK_UPDATED
+  DATE_MODIFIED
+  COMMENT_ADDED
+  STATUS_CHANGED
+  TASK_OVERDUE
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+// ─────────────────────────────────────────────
+// CORE: USERS & AUTH
+// ─────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  nameAr    String?                         // Arabic name for RTL display
+  email     String   @unique
+  password  String                          // bcrypt hashed
+  role      Role     @default(ENGINEER)
+  avatar    String?
+  phone     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  projectAssignments ProjectAssignment[]    // PM's assigned projects
+  zoneAssignments    ZoneEngineer[]
+  assignedTasks      Task[]                 @relation("TaskEngineer")
+  createdTasks       Task[]                 @relation("TaskCreator")
+  comments           Comment[]
+  notifications      Notification[]
+  activityLogs       ActivityLog[]
+  taskFieldValues    TaskFieldValue[]
+  attachments        Attachment[]
+  sessions           Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+// ─────────────────────────────────────────────
+// PROJECTS & PM ASSIGNMENTS
+// ─────────────────────────────────────────────
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String                        // English name
+  nameAr      String                        // Arabic name (e.g., "مجمع الأمل السكني")
+  description String?  @db.Text
+  descriptionAr String? @db.Text
+  location    String?
+  locationAr  String?
+  startDate   DateTime
+  endDate     DateTime
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  assignments  ProjectAssignment[]          // Which PMs manage this project
+  zones        Zone[]
+  activityLogs ActivityLog[]
+
+  @@map("projects")
+}
+
+// PM ↔ Project (many-to-many) — PM isolation
+model ProjectAssignment {
+  id         String   @id @default(cuid())
+  assignedAt DateTime @default(now())
+
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@map("project_assignments")
+}
+
+// ─────────────────────────────────────────────
+// ZONES
+// ─────────────────────────────────────────────
+
+model Zone {
+  id          String   @id @default(cuid())
+  name        String                        // e.g., "Block A"
+  nameAr      String                        // e.g., "المبنى أ"
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  engineers   ZoneEngineer[]
+  tasks       Task[]
+
+  @@map("zones")
+}
+
+model ZoneEngineer {
+  id         String   @id @default(cuid())
+  assignedAt DateTime @default(now())
+
+  zoneId     String
+  zone       Zone     @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([zoneId, userId])
+  @@map("zone_engineers")
+}
+
+// ─────────────────────────────────────────────
+// TASKS (فقرات)
+// ─────────────────────────────────────────────
+
+model Task {
+  id          String         @id @default(cuid())
+  title       String                              // English
+  titleAr     String                              // Arabic (e.g., "صب الأساسات - الطابق الأول")
+  description String?        @db.Text
+  descriptionAr String?      @db.Text
+  status      TaskStatus     @default(PENDING)
+  timeStatus  TaskTimeStatus @default(ON_TIME)
+  priority    Priority       @default(MEDIUM)
+  startDate   DateTime
+  endDate     DateTime
+  completedAt DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  zoneId      String
+  zone        Zone           @relation(fields: [zoneId], references: [id])
+
+  engineerId  String
+  engineer    User           @relation("TaskEngineer", fields: [engineerId], references: [id])
+
+  createdById String
+  createdBy   User           @relation("TaskCreator", fields: [createdById], references: [id])
+
+  // Relations
+  customFields   TaskCustomField[]
+  fieldValues    TaskFieldValue[]
+  comments       Comment[]
+  attachments    Attachment[]
+  notifications  Notification[]
+  activityLogs   ActivityLog[]
+
+  @@map("tasks")
+}
+
+// ─────────────────────────────────────────────
+// CUSTOM FIELDS (PM-defined per task)
+// ─────────────────────────────────────────────
+
+model TaskCustomField {
+  id         String    @id @default(cuid())
+  label      String                          // English label
+  labelAr    String                          // Arabic label (e.g., "نسبة الإنجاز")
+  fieldType  FieldType @default(TEXT)
+  isRequired Boolean   @default(true)
+  options    Json?                           // For SELECT: ["option1","option2"]
+  optionsAr  Json?                           // Arabic options
+  sortOrder  Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  taskId     String
+  task       Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  values     TaskFieldValue[]
+
+  @@map("task_custom_fields")
+}
+
+model TaskFieldValue {
+  id        String   @id @default(cuid())
+  value     String   @db.Text              // Stored as string; parsed by field type
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  fieldId   String
+  field     TaskCustomField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([fieldId, taskId])
+  @@map("task_field_values")
+}
+
+// ─────────────────────────────────────────────
+// ATTACHMENTS (Proof of Work)
+// ─────────────────────────────────────────────
+
+model Attachment {
+  id           String   @id @default(cuid())
+  filename     String
+  url          String                        // Cloudinary URL
+  publicId     String                        // Cloudinary public_id for deletion
+  fileType     String                        // "image/jpeg", "application/pdf"
+  fileSize     Int                           // bytes
+  createdAt    DateTime @default(now())
+
+  taskId       String
+  task         Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  uploadedById String
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id])
+
+  @@map("attachments")
+}
+
+// ─────────────────────────────────────────────
+// COMMENTS (Task Communication Thread)
+// ─────────────────────────────────────────────
+
+model Comment {
+  id        String   @id @default(cuid())
+  body      String   @db.Text
+  isEdited  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+
+  @@map("comments")
+}
+
+// ─────────────────────────────────────────────
+// NOTIFICATIONS
+// ─────────────────────────────────────────────
+
+model Notification {
+  id        String           @id @default(cuid())
+  type      NotificationType
+  message   String                            // English
+  messageAr String                            // Arabic
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  taskId    String?
+  task      Task?            @relation(fields: [taskId], references: [id], onDelete: SetNull)
+
+  @@map("notifications")
+}
+
+// ─────────────────────────────────────────────
+// ACTIVITY LOG (Full Audit Trail)
+// ─────────────────────────────────────────────
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  action      String                          // e.g., "TASK_DATE_CHANGED"
+  description String   @db.Text              // EN: "PM changed end date of Task X"
+  descriptionAr String @db.Text              // AR: "قام مدير المشروع بتغيير تاريخ انتهاء الفقرة X"
+  metadata    Json?                           // { before: {...}, after: {...} }
+  createdAt   DateTime @default(now())
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+
+  taskId      String?
+  task        Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+
+  projectId   String?
+  project     Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@map("activity_logs")
+}

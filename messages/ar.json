@@ -1,0 +1,143 @@
+{
+  "common": {
+    "appName": "نظام إدارة المشاريع الإنشائية",
+    "loading": "جاري التحميل...",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "search": "بحث",
+    "filter": "تصفية",
+    "actions": "الإجراءات",
+    "status": "الحالة",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "createdAt": "تاريخ الإنشاء",
+    "yes": "نعم",
+    "no": "لا",
+    "confirm": "تأكيد",
+    "close": "إغلاق",
+    "noData": "لا توجد بيانات",
+    "required": "هذا الحقل مطلوب",
+    "success": "تمت العملية بنجاح",
+    "error": "حدث خطأ",
+    "unauthorized": "غير مصرح لك بهذه العملية"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "loginButton": "دخول",
+    "invalidCredentials": "بريد إلكتروني أو كلمة مرور خاطئة",
+    "welcomeBack": "مرحباً بعودتك",
+    "subtitle": "سجّل دخولك للوصول إلى لوحة التحكم"
+  },
+  "roles": {
+    "SUPER_ADMIN": "المدير العام",
+    "PROJECT_MANAGER": "مدير المشروع",
+    "ENGINEER": "المهندس"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "projects": "المشاريع",
+    "zones": "المناطق",
+    "tasks": "الفقرات",
+    "users": "المستخدمون",
+    "notifications": "الإشعارات",
+    "activityLog": "سجل النشاط",
+    "settings": "الإعدادات"
+  },
+  "tasks": {
+    "title": "الفقرات",
+    "create": "إنشاء فقرة",
+    "taskTitle": "عنوان الفقرة",
+    "description": "الوصف",
+    "assignTo": "تعيين إلى",
+    "zone": "المنطقة",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ الانتهاء",
+    "priority": "الأولوية",
+    "status": "الحالة",
+    "customFields": "الحقول المخصصة",
+    "addField": "إضافة حقل",
+    "attachments": "المرفقات",
+    "uploadProof": "رفع دليل الإنجاز",
+    "comments": "التعليقات",
+    "writeComment": "اكتب تعليقاً...",
+    "sendComment": "إرسال",
+    "noTasks": "لا توجد فقرات",
+    "proofOfWork": "دليل الإنجاز"
+  },
+  "status": {
+    "PENDING": "قيد الانتظار",
+    "IN_PROGRESS": "قيد التنفيذ",
+    "COMPLETED": "مكتمل",
+    "OVERDUE": "متأخر"
+  },
+  "timeStatus": {
+    "ON_TIME": "في الوقت المحدد",
+    "OVERDUE": "متأخر",
+    "COMPLETED_LATE": "أُكمل متأخراً"
+  },
+  "priority": {
+    "LOW": "منخفضة",
+    "MEDIUM": "متوسطة",
+    "HIGH": "عالية",
+    "CRITICAL": "حرجة"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "noNotifications": "لا توجد إشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "TASK_ASSIGNED": "تم تعيين فقرة جديدة لك",
+    "TASK_UPDATED": "تم تحديث الفقرة",
+    "DATE_MODIFIED": "تم تعديل تاريخ الفقرة",
+    "COMMENT_ADDED": "تعليق جديد على الفقرة",
+    "STATUS_CHANGED": "تم تغيير حالة الفقرة",
+    "TASK_OVERDUE": "الفقرة تجاوزت الموعد النهائي"
+  },
+  "projects": {
+    "title": "المشاريع",
+    "create": "إنشاء مشروع",
+    "name": "اسم المشروع",
+    "location": "الموقع",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ الانتهاء",
+    "assignPM": "تعيين مدير مشروع",
+    "noProjects": "لا توجد مشاريع"
+  },
+  "zones": {
+    "title": "المناطق",
+    "create": "إنشاء منطقة",
+    "name": "اسم المنطقة",
+    "assignEngineers": "تعيين مهندسين",
+    "noZones": "لا توجد مناطق"
+  },
+  "users": {
+    "title": "المستخدمون",
+    "create": "إنشاء مستخدم",
+    "name": "الاسم",
+    "nameAr": "الاسم بالعربية",
+    "role": "الدور",
+    "status": "الحالة",
+    "active": "نشط",
+    "inactive": "موقوف",
+    "changeRole": "تغيير الدور",
+    "deactivate": "إيقاف الحساب",
+    "activate": "تفعيل الحساب",
+    "noUsers": "لا يوجد مستخدمون"
+  },
+  "dashboard": {
+    "totalTasks": "إجمالي الفقرات",
+    "completedTasks": "الفقرات المكتملة",
+    "overdueTasks": "الفقرات المتأخرة",
+    "inProgressTasks": "قيد التنفيذ",
+    "progress": "نسبة التقدم",
+    "engineerPerformance": "أداء المهندسين",
+    "recentActivity": "النشاط الأخير",
+    "upcomingDeadlines": "المواعيد القادمة"
+  }
+}

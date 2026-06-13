@@ -1,0 +1,143 @@
+{
+  "common": {
+    "appName": "Construction PM System",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "actions": "Actions",
+    "status": "Status",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "createdAt": "Created At",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": "Confirm",
+    "close": "Close",
+    "noData": "No data available",
+    "required": "This field is required",
+    "success": "Operation successful",
+    "error": "An error occurred",
+    "unauthorized": "You are not authorized to perform this action"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "email": "Email Address",
+    "password": "Password",
+    "loginButton": "Sign In",
+    "invalidCredentials": "Invalid email or password",
+    "welcomeBack": "Welcome Back",
+    "subtitle": "Sign in to access your dashboard"
+  },
+  "roles": {
+    "SUPER_ADMIN": "Super Admin",
+    "PROJECT_MANAGER": "Project Manager",
+    "ENGINEER": "Engineer"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "zones": "Zones",
+    "tasks": "Tasks",
+    "users": "Users",
+    "notifications": "Notifications",
+    "activityLog": "Activity Log",
+    "settings": "Settings"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "create": "Create Task",
+    "taskTitle": "Task Title",
+    "description": "Description",
+    "assignTo": "Assign To",
+    "zone": "Zone",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "priority": "Priority",
+    "status": "Status",
+    "customFields": "Custom Fields",
+    "addField": "Add Field",
+    "attachments": "Attachments",
+    "uploadProof": "Upload Proof of Work",
+    "comments": "Comments",
+    "writeComment": "Write a comment...",
+    "sendComment": "Send",
+    "noTasks": "No tasks found",
+    "proofOfWork": "Proof of Work"
+  },
+  "status": {
+    "PENDING": "Pending",
+    "IN_PROGRESS": "In Progress",
+    "COMPLETED": "Completed",
+    "OVERDUE": "Overdue"
+  },
+  "timeStatus": {
+    "ON_TIME": "On Time",
+    "OVERDUE": "Overdue",
+    "COMPLETED_LATE": "Completed Late"
+  },
+  "priority": {
+    "LOW": "Low",
+    "MEDIUM": "Medium",
+    "HIGH": "High",
+    "CRITICAL": "Critical"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "noNotifications": "No notifications",
+    "markAllRead": "Mark all as read",
+    "TASK_ASSIGNED": "A new task has been assigned to you",
+    "TASK_UPDATED": "A task has been updated",
+    "DATE_MODIFIED": "A task deadline has been modified",
+    "COMMENT_ADDED": "New comment on your task",
+    "STATUS_CHANGED": "Task status has changed",
+    "TASK_OVERDUE": "Task is now overdue"
+  },
+  "projects": {
+    "title": "Projects",
+    "create": "Create Project",
+    "name": "Project Name",
+    "location": "Location",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "assignPM": "Assign Project Manager",
+    "noProjects": "No projects found"
+  },
+  "zones": {
+    "title": "Zones",
+    "create": "Create Zone",
+    "name": "Zone Name",
+    "assignEngineers": "Assign Engineers",
+    "noZones": "No zones found"
+  },
+  "users": {
+    "title": "Users",
+    "create": "Create User",
+    "name": "Full Name",
+    "nameAr": "Arabic Name",
+    "role": "Role",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "changeRole": "Change Role",
+    "deactivate": "Deactivate Account",
+    "activate": "Activate Account",
+    "noUsers": "No users found"
+  },
+  "dashboard": {
+    "totalTasks": "Total Tasks",
+    "completedTasks": "Completed",
+    "overdueTasks": "Overdue",
+    "inProgressTasks": "In Progress",
+    "progress": "Overall Progress",
+    "engineerPerformance": "Engineer Performance",
+    "recentActivity": "Recent Activity",
+    "upcomingDeadlines": "Upcoming Deadlines"
+  }
+}
