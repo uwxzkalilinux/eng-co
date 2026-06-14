@@ -18,7 +18,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
       fieldValues: { include: { field: true, user: { select: { name: true, nameAr: true } } } },
       attachments: { include: { uploadedBy: { select: { name: true, nameAr: true } } }, orderBy: { createdAt: "desc" } },
       comments: { include: { author: { select: { id: true, name: true, nameAr: true, role: true, avatar: true } } }, orderBy: { createdAt: "asc" } },
-      activityLogs: { include: { user: { select: { name: true, nameAr: true, role: true } } }, orderBy: { createdAt: "desc" }, take: 20 },
+      activityLogs: { include: { user: { select: { name: true, nameAr: true, role: true } } }, orderBy: { createdAt: "desc" } },
     },
   });
 

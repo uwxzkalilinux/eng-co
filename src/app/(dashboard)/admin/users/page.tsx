@@ -49,14 +49,19 @@ export default function AdminUsersPage() {
   }
 
   async function handleSave() {
+    if (!form.nameAr.trim() || (!editUser && !form.email.trim())) {
+      setError("يرجى تعبئة الحقول الإجبارية (*)");
+      return;
+    }
+
     setSaving(true);
     setError("");
     try {
       const url = editUser ? `/api/users/${editUser.id}` : "/api/users";
       const method = editUser ? "PUT" : "POST";
       const body = editUser
-        ? { name: form.name, nameAr: form.nameAr, role: form.role, phone: form.phone, ...(form.password ? { password: form.password } : {}) }
-        : form;
+        ? { name: form.name || form.nameAr, nameAr: form.nameAr, role: form.role, phone: form.phone, ...(form.password ? { password: form.password } : {}) }
+        : { ...form, name: form.name || form.nameAr };
 
       const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       if (!res.ok) { 
@@ -212,13 +217,13 @@ export default function AdminUsersPage() {
                   <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full Name" dir="ltr" />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">الاسم (AR)</label>
+                  <label className="text-xs text-slate-400 mb-1 block">الاسم (AR) *</label>
                   <input className="input" value={form.nameAr} onChange={(e) => setForm({ ...form, nameAr: e.target.value })} placeholder="الاسم بالعربية" />
                 </div>
               </div>
               {!editUser && (
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">البريد الإلكتروني</label>
+                  <label className="text-xs text-slate-400 mb-1 block">البريد الإلكتروني *</label>
                   <input className="input" type="email" dir="ltr" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="user@example.com" />
                 </div>
               )}

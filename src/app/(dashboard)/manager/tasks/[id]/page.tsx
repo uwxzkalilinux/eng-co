@@ -21,8 +21,21 @@ export default function TaskDetailPage() {
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [engineers, setEngineers] = useState<any[]>([]);
+  const [updatingEngineer, setUpdatingEngineer] = useState(false);
 
-  useEffect(() => { fetchTask(); }, [id]);
+  useEffect(() => { 
+    fetchTask(); 
+    fetchEngineers();
+  }, [id]);
+
+  async function fetchEngineers() {
+    const res = await fetch("/api/users");
+    if (res.ok) {
+      const users = await res.json();
+      setEngineers(users.filter((u: any) => u.role === "ENGINEER"));
+    }
+  }
 
   async function fetchTask() {
     const res = await fetch(`/api/tasks/${id}`);
@@ -34,6 +47,14 @@ export default function TaskDetailPage() {
     setUpdatingStatus(true);
     await fetch(`/api/tasks/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: newStatus }) });
     setUpdatingStatus(false);
+    fetchTask();
+  }
+
+  async function updateEngineer(newEngineerId: string) {
+    if (!newEngineerId) return;
+    setUpdatingEngineer(true);
+    await fetch(`/api/tasks/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ engineerId: newEngineerId }) });
+    setUpdatingEngineer(false);
     fetchTask();
   }
 
@@ -146,8 +167,21 @@ export default function TaskDetailPage() {
             <p className="text-sm text-white font-medium">{task.zone.nameAr}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 mb-1">المهندس</p>
-            <p className="text-sm text-white font-medium">{task.engineer.nameAr || task.engineer.name}</p>
+            <p className="text-xs text-slate-500 mb-1">المهندس المسؤول</p>
+            {session?.user?.role === "SUPER_ADMIN" || session?.user?.role === "PROJECT_MANAGER" ? (
+              <select 
+                className="input text-xs py-1.5 px-2 bg-transparent border-white/10 hover:border-white/20 transition-colors w-full"
+                value={task.engineerId}
+                disabled={updatingEngineer}
+                onChange={(e) => updateEngineer(e.target.value)}
+              >
+                {engineers.map((e) => (
+                  <option key={e.id} value={e.id} className="bg-slate-900">{e.nameAr || e.name}</option>
+                ))}
+              </select>
+            ) : (
+              <p className="text-sm text-white font-medium">{task.engineer.nameAr || task.engineer.name}</p>
+            )}
           </div>
           <div>
             <p className="text-xs text-slate-500 mb-1">تاريخ البداية</p>
@@ -156,8 +190,8 @@ export default function TaskDetailPage() {
           <div>
             <p className="text-xs text-slate-500 mb-1">الموعد النهائي</p>
             <div className="flex items-center gap-2">
-              <input type="date" className="input text-xs py-1" dir="ltr" value={editEndDate} onChange={(e) => setEditEndDate(e.target.value)} />
-              <button className="btn btn-primary text-xs py-1 px-3" onClick={updateEndDate} disabled={savingDate}>
+              <input type="date" className="input text-xs py-1 w-full max-w-[130px]" dir="ltr" value={editEndDate} onChange={(e) => setEditEndDate(e.target.value)} />
+              <button className="btn btn-primary text-xs py-1 px-3 whitespace-nowrap" onClick={updateEndDate} disabled={savingDate}>
                 {savingDate ? "..." : "حفظ"}
               </button>
             </div>

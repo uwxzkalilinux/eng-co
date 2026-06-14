@@ -32,6 +32,10 @@ export default function EngineerTasksPage() {
   }
 
   async function handleCreate() {
+    if (!form.titleAr.trim() || !form.zoneId) {
+      alert("يرجى تعبئة جميع الحقول الإجبارية المشار إليها بعلامة (*)");
+      return;
+    }
     setSaving(true);
     const payload = {
       ...form,
@@ -49,11 +53,11 @@ export default function EngineerTasksPage() {
     if (res.ok) {
       setShowCreate(false);
       setForm({ title: "", titleAr: "", descriptionAr: "", zoneId: "", status: "COMPLETED", priority: "MEDIUM" });
-      alert("تم إنشاء الفقرة بنجاح ✅");
+      alert("تم إضافة الفقرة بنجاح ✅");
       fetchTasks();
     } else {
       const data = await res.json();
-      alert("يرجى التأكد من ملء جميع الحقول (اسم الفقرة، المنطقة)\n" + (data.error || ""));
+      alert("حدث خطأ أثناء الإنشاء. يرجى التأكد من ملء جميع الحقول المطلوبة.\n" + (data.error || ""));
     }
   }
 
@@ -203,7 +207,7 @@ export default function EngineerTasksPage() {
               </div>
             </div>
             <div className="flex gap-3 mt-4 pt-4 border-t border-white/10 flex-shrink-0">
-              <button className="btn btn-primary flex-1 py-3" onClick={handleCreate} disabled={saving || !form.titleAr || !form.zoneId}>
+              <button className="btn btn-primary flex-1 py-3" onClick={handleCreate} disabled={saving}>
                 {saving ? "جاري الإضافة..." : "إضافة"}
               </button>
               <button className="btn btn-secondary flex-1 py-3" onClick={() => setShowCreate(false)}>إلغاء</button>

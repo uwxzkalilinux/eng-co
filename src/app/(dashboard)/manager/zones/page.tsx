@@ -24,10 +24,23 @@ export default function ManagerZonesPage() {
   }
 
   async function handleCreate() {
+    if (!form.nameAr.trim() || !form.projectId) {
+      alert("يرجى تعبئة الحقول الإجبارية (*)");
+      return;
+    }
+
     setSaving(true);
-    const res = await fetch("/api/zones", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
+    const payload = { ...form, name: form.name || form.nameAr };
+    const res = await fetch("/api/zones", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     setSaving(false);
-    if (res.ok) { setShowModal(false); fetchAll(); setForm({ name: "", nameAr: "", description: "", projectId: "", engineerIds: [] }); }
+    if (res.ok) { 
+      setShowModal(false); 
+      fetchAll(); 
+      setForm({ name: "", nameAr: "", description: "", projectId: "", engineerIds: [] }); 
+      alert("تمت الإضافة بنجاح");
+    } else {
+      alert("حدث خطأ أثناء الإنشاء");
+    }
   }
 
   function toggleEngineer(id: string) {
@@ -109,7 +122,7 @@ export default function ManagerZonesPage() {
             <div className="space-y-4 overflow-y-auto flex-1 pr-1 custom-scrollbar">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">الاسم (AR)</label>
+                  <label className="text-xs text-slate-400 mb-1 block">الاسم (AR) *</label>
                   <input className="input" value={form.nameAr} onChange={(e) => setForm({ ...form, nameAr: e.target.value })} placeholder="مثال: المبنى أ" />
                 </div>
                 <div>
@@ -118,7 +131,7 @@ export default function ManagerZonesPage() {
                 </div>
               </div>
               <div>
-                <label className="text-xs text-slate-400 mb-1 block">المشروع</label>
+                <label className="text-xs text-slate-400 mb-1 block">المشروع *</label>
                 <select className="input" value={form.projectId} onChange={(e) => setForm({ ...form, projectId: e.target.value })}>
                   <option value="">اختر مشروعاً</option>
                   {projects.map((p) => <option key={p.id} value={p.id}>{p.nameAr}</option>)}

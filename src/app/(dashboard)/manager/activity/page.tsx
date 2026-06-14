@@ -3,6 +3,8 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 
+export const dynamic = "force-dynamic";
+
 const ACTION_ICON: Record<string, string> = {
   TASK_CREATED: "📋",
   TASK_DATE_CHANGED: "📅",
@@ -27,9 +29,9 @@ export default async function ActivityPage() {
 
   const logs = await prisma.activityLog.findMany({
     where:
-      session.user.role === "SUPER_ADMIN"
-        ? {}
-        : { project: { assignments: { some: { userId: session.user.id } } } },
+      session.user.role === "ENGINEER"
+        ? { userId: session.user.id }
+        : {},
     include: {
       user: { select: { name: true, nameAr: true, role: true } },
       task: { select: { id: true, title: true, titleAr: true } },

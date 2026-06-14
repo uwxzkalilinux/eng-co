@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
         : undefined,
     },
     include: {
-      zone: { select: { id: true, name: true, nameAr: true } },
+      zone: { select: { id: true, name: true, nameAr: true, projectId: true } },
       engineer: { select: { id: true, name: true, nameAr: true } },
       customFields: true,
     },
@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
       descriptionAr: `تم إنشاء الفقرة "${task.titleAr}" وتعيينها للمهندس`,
       userId: session.user.id,
       taskId: task.id,
-      projectId: task.zone.id, // will fix to projectId in next line
+      projectId: task.zone.projectId,
     },
   });
 

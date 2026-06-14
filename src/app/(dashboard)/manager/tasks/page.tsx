@@ -88,6 +88,11 @@ export default function ManagerTasksPage() {
   }
 
   async function handleCreate() {
+    if (!form.titleAr.trim() || !form.zoneId || !form.engineerId || !form.startDate || !form.endDate) {
+      alert("يرجى تعبئة جميع الحقول الإجبارية المشار إليها بعلامة (*)");
+      return;
+    }
+    
     setSaving(true);
     const res = await fetch("/api/tasks", {
       method: "POST",
@@ -222,30 +227,30 @@ export default function ManagerTasksPage() {
 
       {/* Create Task Modal */}
       {showModal && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-8 sm:pt-16 bg-black/80 backdrop-blur-sm overflow-y-auto">
-          <div className="glass-card w-full max-w-4xl p-6 mb-16 animate-fade-in">
-            <h2 className="text-lg font-bold text-white mb-6">إنشاء فقرة جديدة</h2>
-            <div className="space-y-4">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-hidden">
+          <div className="glass-card w-full max-w-4xl max-h-[95vh] flex flex-col p-4 sm:p-6 animate-fade-in">
+            <h2 className="text-lg font-bold text-white mb-4 flex-shrink-0">إنشاء فقرة جديدة</h2>
+            <div className="space-y-4 overflow-y-auto flex-1 pr-1 custom-scrollbar">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs text-slate-400 mb-1 block">عنوان الفقرة (AR) *</label>
                   <input className="input" value={form.titleAr} onChange={(e) => setForm({ ...form, titleAr: e.target.value })} placeholder="مثال: صب أساسات الطابق الأول" />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">Task Title (EN) *</label>
+                  <label className="text-xs text-slate-400 mb-1 block">Task Title (EN)</label>
                   <input className="input" dir="ltr" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Foundation Pouring - Floor 1" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">المنطقة</label>
+                  <label className="text-xs text-slate-400 mb-1 block">المنطقة *</label>
                   <select className="input" value={form.zoneId} onChange={(e) => setForm({ ...form, zoneId: e.target.value })}>
                     <option value="">اختر منطقة</option>
                     {zones.map((z) => <option key={z.id} value={z.id}>{z.nameAr}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">المهندس المسؤول</label>
+                  <label className="text-xs text-slate-400 mb-1 block">المهندس المسؤول *</label>
                   <select className="input" value={form.engineerId} onChange={(e) => setForm({ ...form, engineerId: e.target.value })}>
                     <option value="">اختر مهندس</option>
                     {engineers.map((e) => <option key={e.id} value={e.id}>{e.nameAr || e.name}</option>)}
@@ -254,15 +259,15 @@ export default function ManagerTasksPage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ البداية</label>
+                  <label className="text-xs text-slate-400 mb-1 block">تاريخ البداية *</label>
                   <input type="date" className="input" dir="ltr" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ الانتهاء</label>
+                  <label className="text-xs text-slate-400 mb-1 block">تاريخ الانتهاء *</label>
                   <input type="date" className="input" dir="ltr" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">الأولوية</label>
+                  <label className="text-xs text-slate-400 mb-1 block">الأولوية *</label>
                   <select className="input" value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })}>
                     <option value="LOW">منخفضة</option>
                     <option value="MEDIUM">متوسطة</option>
@@ -306,7 +311,7 @@ export default function ManagerTasksPage() {
               </div>
             </div>
 
-            <div className="flex gap-3 mt-8 pt-4 border-t border-white/10">
+            <div className="flex gap-3 mt-4 pt-4 border-t border-white/10 flex-shrink-0">
               <button className="btn btn-primary flex-1 py-3" onClick={handleCreate} disabled={saving}>
                 {saving ? "جاري الإنشاء..." : "إنشاء الفقرة"}
               </button>

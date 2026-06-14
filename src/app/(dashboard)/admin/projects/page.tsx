@@ -54,14 +54,20 @@ export default function AdminProjectsPage() {
   }
 
   async function handleSave() {
+    if (!form.nameAr.trim() || !form.startDate || !form.endDate) {
+      alert("يرجى تعبئة جميع الحقول الإجبارية المشار إليها بعلامة (*)");
+      return;
+    }
+
     setSaving(true);
+    const payload = { ...form, name: form.name || form.nameAr };
     const url = editProject ? `/api/projects/${editProject.id}` : "/api/projects";
     const method = editProject ? "PUT" : "POST";
 
     const res = await fetch(url, {
       method,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify(payload),
     });
     setSaving(false);
     if (res.ok) {
@@ -207,7 +213,7 @@ export default function AdminProjectsPage() {
                   <input className="input" value={form.nameAr} onChange={(e) => setForm({ ...form, nameAr: e.target.value })} placeholder="مثال: مجمع الأمل السكني" />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">Project Name (EN) *</label>
+                  <label className="text-xs text-slate-400 mb-1 block">Project Name (EN)</label>
                   <input className="input" dir="ltr" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Al-Amal Complex" />
                 </div>
               </div>
@@ -223,11 +229,11 @@ export default function AdminProjectsPage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ البداية</label>
+                  <label className="text-xs text-slate-400 mb-1 block">تاريخ البداية *</label>
                   <input type="date" className="input" dir="ltr" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ الانتهاء</label>
+                  <label className="text-xs text-slate-400 mb-1 block">تاريخ الانتهاء *</label>
                   <input type="date" className="input" dir="ltr" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
                 </div>
               </div>
